@@ -1,0 +1,9 @@
+import 'element-plus/es/components/scrollbar/style/index';
+import 'element-plus/es/components/icon/style/index';
+import '../../ele-menus/style';
+import '../../ele-breadcrumb/style';
+import '../../ele-backtop/style';
+import '../../ele-tab-wrap/style';
+import '../../ele-tab-tool/style';
+import '../../ele-tabs/style';
+import './index.scss';

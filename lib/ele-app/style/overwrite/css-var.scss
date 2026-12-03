@@ -1,0 +1,33 @@
+@use '../../../style/util' as *;
+@use 'autocomplete/css-var' as *;
+@use 'cascader/css-var' as *;
+@use 'checkbox/css-var' as *;
+@use 'date-picker/css-var' as *;
+@use 'descriptions/css-var' as *;
+@use 'input/css-var' as *;
+@use 'message-box/css-var' as *;
+@use 'notification/css-var' as *;
+@use 'popper/css-var' as *;
+@use 'radio/css-var' as *;
+@use 'select/css-var' as *;
+@use 'tag/css-var' as *;
+@use 'tree/css-var' as *;
+@use 'tree-select/css-var' as *;
+
+/* El 样式重写主题变量 */
+@mixin set-overwrite-var($var) {
+  @include set-el-autocomplete-var($var);
+  @include set-el-cascader-var($var);
+  @include set-el-checkbox-var($var);
+  @include set-el-date-picker-var($var);
+  @include set-el-descriptions-var($var);
+  @include set-el-input-var($var);
+  @include set-el-message-box-var($var);
+  @include set-el-notification-var($var);
+  @include set-el-popper-var($var);
+  @include set-el-radio-var($var);
+  @include set-el-select-var($var);
+  @include set-el-tag-var($var);
+  @include set-el-tree-var($var);
+  @include set-el-tree-select-var($var);
+}

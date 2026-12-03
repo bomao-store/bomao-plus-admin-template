@@ -1,0 +1,11 @@
+@use '../../style/util' as *;
+@use 'message/css-var' as *;
+@use 'overwrite/css-var' as *;
+@use 'scrollbar/css-var' as *;
+
+/* App 主题变量 */
+@mixin set-app-var($var) {
+  @include set-scrollbar-var($var);
+  @include set-overwrite-var($var);
+  @include set-message-var($var);
+}

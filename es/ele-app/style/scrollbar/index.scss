@@ -1,0 +1,9 @@
+@use '../../../style/themes/default' as *;
+@use '../../../style/util' as *;
+@use 'css-var' as *;
+
+:root {
+  @include set-scrollbar-var($ele);
+}
+
+@include set-scrollbar-style($scrollbar-selector);

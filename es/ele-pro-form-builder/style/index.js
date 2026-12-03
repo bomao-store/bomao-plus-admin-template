@@ -1,0 +1,13 @@
+import "element-plus/es/components/empty/style/index";
+import "element-plus/es/components/icon/style/index";
+import "element-plus/es/components/button/style/index";
+import "element-plus/es/components/input/style/index";
+import "element-plus/es/components/switch/style/index";
+import "../../ele-split-panel/style";
+import "../../ele-tab-bar/style";
+import "../../ele-pro-form/style";
+import "../../ele-modal/style";
+import "../../ele-tree-table/style";
+import "../../ele-select/style";
+import "../../ele-dropdown/style";
+import "./index.scss";
