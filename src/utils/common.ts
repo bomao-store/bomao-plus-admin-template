@@ -232,6 +232,14 @@ export function doWithTransition(
     callback().catch((e) => console.error(e));
     return;
   }
+  // 记录切换前的页面背景，供旧快照使用，避免未切换区域露出新主题底色
+  const oldBackground =
+    getComputedStyle(document.body).backgroundColor ||
+    getComputedStyle(document.documentElement).backgroundColor;
+  document.documentElement.style.setProperty(
+    '--theme-transition-old-bg',
+    oldBackground
+  );
   document.documentElement.classList.add('disabled-transition');
   if (el) {
     el.classList.add('view-transition-trigger');
@@ -262,6 +270,9 @@ export function doWithTransition(
         el.classList.remove('view-transition-trigger');
       }
       document.documentElement.classList.remove('disabled-transition');
+      document.documentElement.style.removeProperty(
+        '--theme-transition-old-bg'
+      );
     };
     if (customAnim) {
       customAnim(clipPath).then(finishAnim);

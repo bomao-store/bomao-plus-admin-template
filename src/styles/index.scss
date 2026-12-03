@@ -129,6 +129,12 @@ body.ele-body-limited {
   mix-blend-mode: normal;
 }
 
+/* 旧快照补上切换前的页面背景，避免未切换区域露出新主题底色 */
+::view-transition-old(root),
+::view-transition-old(body) {
+  background: var(--theme-transition-old-bg, transparent);
+}
+
 ::view-transition-new(root),
 html.dark::view-transition-old(root),
 html.ele-admin-weak::view-transition-old(root),
@@ -152,5 +158,6 @@ html.disabled-transition :not(.view-transition-trigger) * {
 }
 
 html.disabled-transition {
-  background: elVar('color-primary');
+  /* 过渡期间使用页面背景色，不能用主色，否则未切换区域会露出蓝色 */
+  background: elVar('bg-color', 'page');
 }
