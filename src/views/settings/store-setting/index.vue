@@ -60,6 +60,7 @@
                   <div class="setting-row__control">
                     <el-input
                       v-model="form.websiteName"
+                      size="large"
                       placeholder="请输入网站名称"
                       clearable
                     />
@@ -75,6 +76,7 @@
                   <div class="setting-row__control">
                     <el-input
                       v-model="form.websiteDomain"
+                      size="large"
                       placeholder="https://example.com"
                       clearable
                     />
@@ -99,6 +101,7 @@
                       />
                       <el-input
                         v-model="form.favicon"
+                        size="large"
                         placeholder="图片地址，或点击左侧上传"
                         clearable
                       />
@@ -124,6 +127,7 @@
                       />
                       <el-input
                         v-model="form.websiteIcon"
+                        size="large"
                         placeholder="图片地址，或点击左侧上传"
                         clearable
                       />
@@ -158,6 +162,7 @@
                       </div>
                       <el-input
                         v-model="form.keywords"
+                        size="large"
                         type="textarea"
                         :rows="3"
                         :maxlength="255"
@@ -186,6 +191,7 @@
                       </div>
                       <el-input
                         v-model="form.description"
+                        size="large"
                         type="textarea"
                         :rows="3"
                         :maxlength="255"
@@ -214,6 +220,7 @@
                       </div>
                       <el-input
                         v-model="form.introduction"
+                        size="large"
                         type="textarea"
                         :rows="4"
                         :maxlength="255"
@@ -247,6 +254,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableReseller"
                       :active-value="1"
                       :inactive-value="0"
@@ -263,6 +271,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableApiIntegration"
                       :active-value="1"
                       :inactive-value="0"
@@ -278,6 +287,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableMember"
                       :active-value="1"
                       :inactive-value="0"
@@ -293,6 +303,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableInviteRebate"
                       :active-value="1"
                       :inactive-value="0"
@@ -308,6 +319,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableCardExchange"
                       :active-value="1"
                       :inactive-value="0"
@@ -332,6 +344,7 @@
                     <div class="number-field">
                       <el-input-number
                         v-model="form.rebateRatio"
+                        size="large"
                         :min="0"
                         :max="100"
                         controls-position="right"
@@ -348,6 +361,7 @@
                     <div class="number-field">
                       <el-input-number
                         v-model="form.rebateCount"
+                        size="large"
                         :min="0"
                         :max="99999999"
                         controls-position="right"
@@ -364,6 +378,7 @@
                     <div class="number-field">
                       <el-input-number
                         v-model="form.withdrawRatio"
+                        size="large"
                         :min="0"
                         :max="100"
                         controls-position="right"
@@ -380,6 +395,7 @@
                     <div class="setting-field__control">
                       <el-input-number
                         v-model="form.minWithdrawAmount"
+                        size="large"
                         :min="0"
                         :max="999999"
                         controls-position="right"
@@ -412,12 +428,15 @@
                     <div class="number-field">
                       <el-input-number
                         v-model="form.stockLockMinutes"
+                        size="large"
                         :min="0"
                         :max="1440"
                         controls-position="right"
                         style="width: 160px"
                       />
-                      <span class="number-field__unit" style="width: auto">分钟</span>
+                      <span class="number-field__unit" style="width: auto"
+                        >分钟</span
+                      >
                     </div>
                   </div>
                 </div>
@@ -442,6 +461,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableCrisp"
                       :active-value="1"
                       :inactive-value="0"
@@ -458,6 +478,7 @@
                   <div class="setting-row__control">
                     <el-input
                       v-model="form.crispWebsiteId"
+                      size="large"
                       placeholder="请输入 Crisp Website ID"
                       clearable
                     />
@@ -473,6 +494,7 @@
                   <div class="setting-row__control">
                     <el-input
                       v-model="form.cardStoreUrl"
+                      size="large"
                       type="textarea"
                       :rows="2"
                       placeholder="请输入卡密商店地址"
@@ -512,6 +534,7 @@
                           <el-button
                             link
                             type="danger"
+                            size="large"
                             @click="removeCustomerService(index)"
                           >
                             <el-icon><Delete /></el-icon>
@@ -523,6 +546,7 @@
                             <label>显示名称</label>
                             <el-input
                               v-model="item.label"
+                              size="large"
                               placeholder="例如：客服QQ"
                               :maxlength="50"
                             />
@@ -531,6 +555,7 @@
                             <label>客服账号 / 名称</label>
                             <el-input
                               v-model="item.name"
+                              size="large"
                               placeholder="例如：12345678 或 点击联系"
                               :maxlength="100"
                             />
@@ -539,6 +564,7 @@
                             <label>联系链接</label>
                             <el-input
                               v-model="item.url"
+                              size="large"
                               placeholder="https://、mailto: 或 tel:"
                               :maxlength="500"
                             />
@@ -551,6 +577,7 @@
                     </div>
                     <el-button
                       class="config-add"
+                      size="large"
                       plain
                       type="primary"
                       @click="addCustomerService"
@@ -573,6 +600,7 @@
                         <label>营业时间</label>
                         <el-input
                           v-model="workTimeForm.operatingHours"
+                          size="large"
                           placeholder="例如：09:00 - 22:00"
                           :maxlength="100"
                         />
@@ -581,6 +609,7 @@
                         <label>周末安排</label>
                         <el-input
                           v-model="workTimeForm.weekends"
+                          size="large"
                           placeholder="例如：周末照常"
                           :maxlength="100"
                         />
@@ -589,6 +618,7 @@
                         <label>补充说明</label>
                         <el-input
                           v-model="workTimeForm.description"
+                          size="large"
                           placeholder="例如：节假日不休"
                           :maxlength="200"
                         />
@@ -617,6 +647,7 @@
                           <el-button
                             link
                             type="danger"
+                            size="large"
                             @click="removeStoreService(index)"
                           >
                             <el-icon><Delete /></el-icon>
@@ -627,6 +658,7 @@
                           <div class="config-field">
                             <label>服务名称</label>
                             <el-input
+                              size="large"
                               v-model="item.name"
                               placeholder="例如：自动发货"
                               :maxlength="50"
@@ -635,6 +667,7 @@
                           <div class="config-field">
                             <label>服务说明</label>
                             <el-input
+                              size="large"
                               v-model="item.summary"
                               placeholder="例如：支付后自动发货"
                               :maxlength="200"
@@ -651,11 +684,14 @@
                               :sortable="false"
                               :drag="false"
                               list-type="image"
+                              :item-style="serviceIconItemStyle"
+                              :button-style="serviceIconButtonStyle"
                               @update:model-value="
                                 (value) => setServiceIconUrl(item, value)
                               "
                             />
                             <el-input
+                              size="large"
                               :model-value="serviceIconUrl(item)"
                               placeholder="图片地址，或点击左侧上传"
                               clearable
@@ -681,6 +717,7 @@
                       还没有商店服务，点击下方按钮添加
                     </div>
                     <el-button
+                      size="large"
                       class="config-add"
                       plain
                       type="primary"
@@ -713,6 +750,7 @@
                   </div>
                   <div class="setting-row__control">
                     <el-input
+                      size="large"
                       v-model="form.deepseekApiKey"
                       type="password"
                       show-password
@@ -772,6 +810,7 @@
                   </div>
                   <div class="setting-row__control">
                     <el-input
+                      size="large"
                       v-model="form.urgentMessage"
                       type="textarea"
                       :rows="2"
@@ -802,6 +841,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.isDialogMessage"
                       :active-value="1"
                       :inactive-value="0"
@@ -830,6 +870,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-button
+                      size="large"
                       round
                       plain
                       type="primary"
@@ -867,6 +908,7 @@
                         />
                       </div>
                       <el-input
+                        size="large"
                         v-model="form.memberBenefitsDescription"
                         type="textarea"
                         :rows="3"
@@ -894,6 +936,7 @@
                             >权益 {{ index + 1 }}</span
                           >
                           <el-button
+                            size="large"
                             link
                             type="danger"
                             @click="removeMemberBenefit(index)"
@@ -906,6 +949,7 @@
                           <div class="config-field">
                             <label>权益标题</label>
                             <el-input
+                              size="large"
                               v-model="item.title"
                               placeholder="例如：专属折扣"
                               :maxlength="80"
@@ -914,6 +958,7 @@
                           <div class="config-field">
                             <label>权益说明</label>
                             <el-input
+                              size="large"
                               v-model="item.description"
                               placeholder="例如：会员专享 9 折优惠"
                               :maxlength="200"
@@ -926,6 +971,7 @@
                       还没有会员权益，点击下方按钮添加
                     </div>
                     <el-button
+                      size="large"
                       class="config-add"
                       plain
                       type="primary"
@@ -971,6 +1017,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-button
+                      size="large"
                       round
                       plain
                       type="primary"
@@ -1002,6 +1049,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.isAgreementEnabled"
                       :active-value="1"
                       :inactive-value="0"
@@ -1034,6 +1082,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-button
+                      size="large"
                       round
                       plain
                       type="primary"
@@ -1068,6 +1117,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-switch
+                      size="large"
                       v-model="form.enableMail"
                       :active-value="1"
                       :inactive-value="0"
@@ -1082,6 +1132,7 @@
                     </div>
                     <div class="setting-field__control">
                       <el-input
+                        size="large"
                         v-model="form.mailHost"
                         placeholder="请输入邮件服务器地址"
                         clearable
@@ -1095,6 +1146,7 @@
                     </div>
                     <div class="setting-field__control">
                       <el-input-number
+                        size="large"
                         v-model="form.mailPort"
                         :min="0"
                         :max="65535"
@@ -1110,6 +1162,7 @@
                     </div>
                     <div class="setting-field__control">
                       <el-input
+                        size="large"
                         v-model="form.mailUsername"
                         placeholder="请输入邮件服务器用户名"
                         clearable
@@ -1123,6 +1176,7 @@
                     </div>
                     <div class="setting-field__control">
                       <el-input
+                        size="large"
                         v-model="form.mailPassword"
                         type="password"
                         show-password
@@ -1170,6 +1224,7 @@
                   </div>
                   <div class="setting-row__control is-auto">
                     <el-button
+                      size="large"
                       round
                       plain
                       type="primary"
@@ -1194,6 +1249,7 @@
               <span>{{ saveStatusText }}</span>
             </div>
             <el-button
+              size="large"
               type="primary"
               round
               :loading="loading"
@@ -1236,8 +1292,12 @@
             @update:text="docDialog.content = $event"
           />
           <div class="doc-dialog__footer-actions">
-            <el-button round @click="docDialog.visible = false">取消</el-button>
-            <el-button round type="primary" @click="applyDoc">确定</el-button>
+            <el-button size="large" round @click="docDialog.visible = false"
+              >取消</el-button
+            >
+            <el-button size="large" round type="primary" @click="applyDoc"
+              >确定</el-button
+            >
           </div>
         </div>
       </template>
@@ -1612,6 +1672,16 @@
   const isSafeImageUrl = (value?: string) => {
     const url = String(value ?? '').trim();
     return /^https?:\/\//i.test(url) || url.startsWith('/');
+  };
+
+  /** 服务图标上传区域与 large 输入框保持同一高度 */
+  const serviceIconItemStyle = {
+    width: 'var(--el-component-size-large)',
+    height: 'var(--el-component-size-large)'
+  };
+  const serviceIconButtonStyle = {
+    width: 'var(--el-component-size-large)',
+    height: 'var(--el-component-size-large)'
   };
 
   /** 上传组件只回填图片地址，旧版 SVG 图标保持原样等待替换 */
