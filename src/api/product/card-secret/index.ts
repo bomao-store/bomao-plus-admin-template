@@ -18,20 +18,6 @@ export async function pageCardSecrets(params: CardSecretParam) {
 }
 
 /**
- * 分页查询卡密
- */
-export async function pageScreenCardSecrets(params: CardSecretParam) {
-  const res = await request.get<ApiResult<PageResult<CardSecret>>>(
-    '/product/card-secret/screen-secret-page',
-    { params }
-  );
-  if (res.data.code === 0) {
-    return res.data.data;
-  }
-  return Promise.reject(new Error(res.data.message));
-}
-
-/**
  * 分页回收站查询卡密
  */
 export async function pageCardSecretRecycles(params: CardSecretParam) {
