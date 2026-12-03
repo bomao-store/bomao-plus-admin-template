@@ -393,6 +393,39 @@
 
             <section class="setting-group">
               <div class="setting-group__head">
+                <el-icon><Clock /></el-icon>
+                <span>订单与库存</span>
+              </div>
+              <div class="setting-card">
+                <div class="setting-row">
+                  <span class="row-icon">
+                    <el-icon><Clock /></el-icon>
+                  </span>
+                  <div class="setting-row__meta">
+                    <div class="setting-row__title">锁单释放时间</div>
+                    <div class="setting-row__desc">
+                      下单后锁定商品库存，未支付订单超过该时间自动释放库存；设为
+                      0 表示关闭锁库存
+                    </div>
+                  </div>
+                  <div class="setting-row__control is-auto">
+                    <div class="number-field">
+                      <el-input-number
+                        v-model="form.stockLockMinutes"
+                        :min="0"
+                        :max="1440"
+                        controls-position="right"
+                        style="width: 160px"
+                      />
+                      <span class="number-field__unit" style="width: auto">分钟</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="setting-group">
+              <div class="setting-group__head">
                 <el-icon><Service /></el-icon>
                 <span>客服与商店</span>
               </div>
@@ -1219,6 +1252,7 @@
     BellFilled,
     ChatDotRound,
     Check,
+    Clock,
     Coin,
     Cpu,
     Delete,
@@ -1262,7 +1296,7 @@
       name: 'shop_config',
       label: '商店配置',
       icon: SetUp,
-      desc: '功能开关、返利提现、客服入口与电脑端 Footer 展示配置'
+      desc: '功能开关、返利提现、订单库存、客服入口与电脑端 Footer 展示配置'
     },
     {
       name: 'ai',
@@ -1364,7 +1398,8 @@
     enableApiIntegration: 1,
     enableMember: 1,
     enableInviteRebate: 1,
-    enableCardExchange: 1
+    enableCardExchange: 1,
+    stockLockMinutes: 15
   });
 
   /** 电脑端 Footer / 会员权益可视化配置项 */
