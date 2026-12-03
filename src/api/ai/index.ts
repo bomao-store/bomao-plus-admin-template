@@ -1,7 +1,7 @@
 import request from '@/utils/request';
 import type { ApiResult } from '@/api';
 
-export type AiPolishScene = 'product' | 'article';
+export type AiPolishScene = 'product' | 'article' | 'setting';
 
 export interface AiPolishResult {
   content: string;

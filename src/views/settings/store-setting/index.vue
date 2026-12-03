@@ -147,14 +147,24 @@
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.keywords"
-                      type="textarea"
-                      :rows="3"
-                      :maxlength="255"
-                      show-word-limit
-                      placeholder="请输入 SEO 关键词"
-                    />
+                    <div class="ai-field">
+                      <div class="ai-field__actions">
+                        <AiPolishButton
+                          scene="setting"
+                          field="seo_keywords"
+                          :text="form.keywords"
+                          @update:text="form.keywords = $event"
+                        />
+                      </div>
+                      <el-input
+                        v-model="form.keywords"
+                        type="textarea"
+                        :rows="3"
+                        :maxlength="255"
+                        show-word-limit
+                        placeholder="请输入 SEO 关键词"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div class="setting-row is-stacked">
@@ -165,14 +175,24 @@
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.description"
-                      type="textarea"
-                      :rows="3"
-                      :maxlength="255"
-                      show-word-limit
-                      placeholder="请输入网站描述"
-                    />
+                    <div class="ai-field">
+                      <div class="ai-field__actions">
+                        <AiPolishButton
+                          scene="setting"
+                          field="seo_description"
+                          :text="form.description"
+                          @update:text="form.description = $event"
+                        />
+                      </div>
+                      <el-input
+                        v-model="form.description"
+                        type="textarea"
+                        :rows="3"
+                        :maxlength="255"
+                        show-word-limit
+                        placeholder="请输入网站描述"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div class="setting-row is-stacked">
@@ -183,14 +203,24 @@
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.introduction"
-                      type="textarea"
-                      :rows="4"
-                      :maxlength="255"
-                      show-word-limit
-                      placeholder="请输入网站介绍"
-                    />
+                    <div class="ai-field">
+                      <div class="ai-field__actions">
+                        <AiPolishButton
+                          scene="setting"
+                          field="introduction"
+                          :text="form.introduction"
+                          @update:text="form.introduction = $event"
+                        />
+                      </div>
+                      <el-input
+                        v-model="form.introduction"
+                        type="textarea"
+                        :rows="4"
+                        :maxlength="255"
+                        show-word-limit
+                        placeholder="请输入网站介绍"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -425,24 +455,76 @@
                 <span>电脑端 Footer 配置</span>
               </div>
               <div class="setting-group__desc">
-                以下配置使用 JSON 格式，用于电脑端商城 Footer 的内容展示
+                以下配置用于电脑端商城 Footer 的内容展示，逐项添加即可
               </div>
               <div class="setting-card">
                 <div class="setting-row is-stacked">
                   <div class="setting-row__meta">
                     <div class="setting-row__title">客服配置</div>
                     <div class="setting-row__desc">
-                      Footer 中展示的客服信息
+                      Footer 中展示的客服信息，可添加多个客服方式
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.customerServiceConfig"
-                      type="textarea"
-                      :rows="4"
-                      class="code-textarea"
-                      placeholder="请输入客服配置（JSON）"
-                    />
+                    <div v-if="customerServiceItems.length" class="config-list">
+                      <div
+                        v-for="(item, index) in customerServiceItems"
+                        :key="index"
+                        class="config-item"
+                      >
+                        <div class="config-item__head">
+                          <span class="config-item__label"
+                            >客服 {{ index + 1 }}</span
+                          >
+                          <el-button
+                            link
+                            type="danger"
+                            @click="removeCustomerService(index)"
+                          >
+                            <el-icon><Delete /></el-icon>
+                            删除
+                          </el-button>
+                        </div>
+                        <div class="config-grid config-grid--3">
+                          <div class="config-field">
+                            <label>显示名称</label>
+                            <el-input
+                              v-model="item.label"
+                              placeholder="例如：客服QQ"
+                              :maxlength="50"
+                            />
+                          </div>
+                          <div class="config-field">
+                            <label>客服账号 / 名称</label>
+                            <el-input
+                              v-model="item.name"
+                              placeholder="例如：12345678 或 点击联系"
+                              :maxlength="100"
+                            />
+                          </div>
+                          <div class="config-field">
+                            <label>联系链接</label>
+                            <el-input
+                              v-model="item.url"
+                              placeholder="https://、mailto: 或 tel:"
+                              :maxlength="500"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else class="config-empty">
+                      还没有客服信息，点击下方按钮添加
+                    </div>
+                    <el-button
+                      class="config-add"
+                      plain
+                      type="primary"
+                      @click="addCustomerService"
+                    >
+                      <el-icon><Plus /></el-icon>
+                      添加客服
+                    </el-button>
                   </div>
                 </div>
                 <div class="setting-row is-stacked">
@@ -453,30 +535,127 @@
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.workTimeConfig"
-                      type="textarea"
-                      :rows="4"
-                      class="code-textarea"
-                      placeholder="请输入工作时间配置（JSON）"
-                    />
+                    <div class="config-grid config-grid--3">
+                      <div class="config-field">
+                        <label>营业时间</label>
+                        <el-input
+                          v-model="workTimeForm.operatingHours"
+                          placeholder="例如：09:00 - 22:00"
+                          :maxlength="100"
+                        />
+                      </div>
+                      <div class="config-field">
+                        <label>周末安排</label>
+                        <el-input
+                          v-model="workTimeForm.weekends"
+                          placeholder="例如：周末照常"
+                          :maxlength="100"
+                        />
+                      </div>
+                      <div class="config-field">
+                        <label>补充说明</label>
+                        <el-input
+                          v-model="workTimeForm.description"
+                          placeholder="例如：节假日不休"
+                          :maxlength="200"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="setting-row is-stacked">
                   <div class="setting-row__meta">
                     <div class="setting-row__title">商店服务配置</div>
                     <div class="setting-row__desc">
-                      Footer 中展示的商店服务信息
+                      Footer 中展示的商店服务信息，可添加多个服务项
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.storeServiceConfig"
-                      type="textarea"
-                      :rows="4"
-                      class="code-textarea"
-                      placeholder="请输入商店服务配置（JSON）"
-                    />
+                    <div v-if="storeServiceItems.length" class="config-list">
+                      <div
+                        v-for="(item, index) in storeServiceItems"
+                        :key="index"
+                        class="config-item"
+                      >
+                        <div class="config-item__head">
+                          <span class="config-item__label"
+                            >服务 {{ index + 1 }}</span
+                          >
+                          <el-button
+                            link
+                            type="danger"
+                            @click="removeStoreService(index)"
+                          >
+                            <el-icon><Delete /></el-icon>
+                            删除
+                          </el-button>
+                        </div>
+                        <div class="config-grid config-grid--2">
+                          <div class="config-field">
+                            <label>服务名称</label>
+                            <el-input
+                              v-model="item.name"
+                              placeholder="例如：自动发货"
+                              :maxlength="50"
+                            />
+                          </div>
+                          <div class="config-field">
+                            <label>服务说明</label>
+                            <el-input
+                              v-model="item.summary"
+                              placeholder="例如：支付后自动发货"
+                              :maxlength="200"
+                            />
+                          </div>
+                        </div>
+                        <div class="config-field service-icon-field">
+                          <label>服务图标</label>
+                          <div class="image-field">
+                            <image-upload
+                              :model-value="serviceIconUrl(item)"
+                              :limit="1"
+                              :tools="false"
+                              :sortable="false"
+                              :drag="false"
+                              list-type="image"
+                              @update:model-value="
+                                (value) => setServiceIconUrl(item, value)
+                              "
+                            />
+                            <el-input
+                              :model-value="serviceIconUrl(item)"
+                              placeholder="图片地址，或点击左侧上传"
+                              clearable
+                              @update:model-value="
+                                (value) => setServiceIconUrl(item, value)
+                              "
+                            />
+                          </div>
+                          <div
+                            v-if="isLegacyServiceIcon(item.icon)"
+                            class="service-icon-legacy"
+                          >
+                            <span
+                              class="service-icon-legacy__preview"
+                              v-html="item.icon || ''"
+                            ></span>
+                            <span>当前为旧版 SVG 图标，上传新图片后将替换</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else class="config-empty">
+                      还没有商店服务，点击下方按钮添加
+                    </div>
+                    <el-button
+                      class="config-add"
+                      plain
+                      type="primary"
+                      @click="addStoreService"
+                    >
+                      <el-icon><Plus /></el-icon>
+                      添加商店服务
+                    </el-button>
                   </div>
                 </div>
               </div>
@@ -495,7 +674,7 @@
                   <div class="setting-row__meta">
                     <div class="setting-row__title">DeepSeek API Key</div>
                     <div class="setting-row__desc">
-                      用于调用 DeepSeek 完成商品与文章内容的 AI
+                      用于调用 DeepSeek 完成商品、文章与网站设置内容的 AI
                       润色，保存后立即生效
                     </div>
                   </div>
@@ -645,29 +824,83 @@
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.memberBenefitsDescription"
-                      type="textarea"
-                      :rows="3"
-                      placeholder="请输入会员权益说明"
-                    />
+                    <div class="ai-field">
+                      <div class="ai-field__actions">
+                        <AiPolishButton
+                          scene="setting"
+                          field="member_benefits_description"
+                          :text="form.memberBenefitsDescription"
+                          @update:text="form.memberBenefitsDescription = $event"
+                        />
+                      </div>
+                      <el-input
+                        v-model="form.memberBenefitsDescription"
+                        type="textarea"
+                        :rows="3"
+                        placeholder="请输入会员权益说明"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div class="setting-row is-stacked">
                   <div class="setting-row__meta">
-                    <div class="setting-row__title">会员权益 JSON</div>
+                    <div class="setting-row__title">会员权益</div>
                     <div class="setting-row__desc">
-                      会员权益的结构化配置，留空则不展示会员权益
+                      逐项添加会员可享受的权益，留空则不展示会员权益
                     </div>
                   </div>
                   <div class="setting-row__control">
-                    <el-input
-                      v-model="form.memberBenefitsJson"
-                      type="textarea"
-                      :rows="5"
-                      class="code-textarea"
-                      placeholder="请输入会员权益 JSON"
-                    />
+                    <div v-if="memberBenefitItems.length" class="config-list">
+                      <div
+                        v-for="(item, index) in memberBenefitItems"
+                        :key="index"
+                        class="config-item"
+                      >
+                        <div class="config-item__head">
+                          <span class="config-item__label"
+                            >权益 {{ index + 1 }}</span
+                          >
+                          <el-button
+                            link
+                            type="danger"
+                            @click="removeMemberBenefit(index)"
+                          >
+                            <el-icon><Delete /></el-icon>
+                            删除
+                          </el-button>
+                        </div>
+                        <div class="config-grid config-grid--2">
+                          <div class="config-field">
+                            <label>权益标题</label>
+                            <el-input
+                              v-model="item.title"
+                              placeholder="例如：专属折扣"
+                              :maxlength="80"
+                            />
+                          </div>
+                          <div class="config-field">
+                            <label>权益说明</label>
+                            <el-input
+                              v-model="item.description"
+                              placeholder="例如：会员专享 9 折优惠"
+                              :maxlength="200"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else class="config-empty">
+                      还没有会员权益，点击下方按钮添加
+                    </div>
+                    <el-button
+                      class="config-add"
+                      plain
+                      type="primary"
+                      @click="addMemberBenefit"
+                    >
+                      <el-icon><Plus /></el-icon>
+                      添加权益
+                    </el-button>
                   </div>
                 </div>
               </div>
@@ -961,8 +1194,19 @@
         :config="editorConfig"
       />
       <template #footer>
-        <el-button round @click="docDialog.visible = false">取消</el-button>
-        <el-button round type="primary" @click="applyDoc">确定</el-button>
+        <div class="doc-dialog__footer">
+          <AiPolishButton
+            v-if="currentDocAiField"
+            scene="setting"
+            :field="currentDocAiField"
+            :text="docDialog.content"
+            @update:text="docDialog.content = $event"
+          />
+          <div class="doc-dialog__footer-actions">
+            <el-button round @click="docDialog.visible = false">取消</el-button>
+            <el-button round type="primary" @click="applyDoc">确定</el-button>
+          </div>
+        </div>
       </template>
     </el-dialog>
   </ele-page>
@@ -977,6 +1221,7 @@
     Check,
     Coin,
     Cpu,
+    Delete,
     Document,
     DocumentChecked,
     EditPen,
@@ -985,6 +1230,7 @@
     MagicStick,
     Message,
     Monitor,
+    Plus,
     Search,
     Service,
     SetUp,
@@ -992,6 +1238,7 @@
     Tickets,
     WarningFilled
   } from '@element-plus/icons-vue';
+  import AiPolishButton from '@/components/AiPolishButton/index.vue';
   import ByteMdEditor from '@/components/ByteMdEditor/index.vue';
   import { useFormData } from '@/utils/use-form-data';
   import { uploadEditorImages } from '@/utils/upload-image';
@@ -1021,7 +1268,7 @@
       name: 'ai',
       label: 'AI 模型',
       icon: MagicStick,
-      desc: '为商品与文章内容提供 AI 润色能力'
+      desc: '为商品、文章与网站设置内容提供 AI 润色能力'
     },
     {
       name: 'placard',
@@ -1120,6 +1367,251 @@
     enableCardExchange: 1
   });
 
+  /** 电脑端 Footer / 会员权益可视化配置项 */
+  interface CustomerServiceItem {
+    label: string;
+    name: string;
+    url: string;
+    [key: string]: unknown;
+  }
+
+  interface WorkTimeConfigForm {
+    operatingHours: string;
+    weekends: string;
+    description: string;
+    [key: string]: unknown;
+  }
+
+  interface StoreServiceItem {
+    name: string;
+    summary: string;
+    icon?: string;
+    [key: string]: unknown;
+  }
+
+  interface MemberBenefitItem {
+    title: string;
+    description: string;
+    [key: string]: unknown;
+  }
+
+  /** 新增商店服务时使用的默认图标，避免电脑端 Footer 出现空白图标 */
+  const DEFAULT_SERVICE_ICON =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4Z"/></svg>';
+
+  const customerServiceItems = ref<CustomerServiceItem[]>([]);
+  const workTimeForm = reactive<WorkTimeConfigForm>({
+    operatingHours: '',
+    weekends: '',
+    description: ''
+  });
+  const storeServiceItems = ref<StoreServiceItem[]>([]);
+  const memberBenefitItems = ref<MemberBenefitItem[]>([]);
+
+  /** 解析 JSON 配置时的异常提示 */
+  const configParseWarnings = ref<string[]>([]);
+
+  const parseConfigArray = <T extends Record<string, unknown>>(
+    value: string | null | undefined,
+    label: string
+  ): T[] => {
+    if (!value?.trim()) {
+      return [];
+    }
+    try {
+      const parsed = JSON.parse(value);
+      if (!Array.isArray(parsed)) {
+        configParseWarnings.value.push(label);
+        return [];
+      }
+      return parsed.filter(
+        (item): item is T =>
+          !!item && typeof item === 'object' && !Array.isArray(item)
+      );
+    } catch {
+      configParseWarnings.value.push(label);
+      return [];
+    }
+  };
+
+  const parseConfigObject = <T extends Record<string, unknown>>(
+    value: string | null | undefined,
+    label: string
+  ): Partial<T> => {
+    if (!value?.trim()) {
+      return {};
+    }
+    try {
+      const parsed = JSON.parse(value);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        configParseWarnings.value.push(label);
+        return {};
+      }
+      return parsed as Partial<T>;
+    } catch {
+      configParseWarnings.value.push(label);
+      return {};
+    }
+  };
+
+  /** 把后端 JSON 配置拆成可视化表单 */
+  const hydrateConfigEditors = (data: StoreSetting) => {
+    configParseWarnings.value = [];
+    customerServiceItems.value = parseConfigArray<CustomerServiceItem>(
+      data.customerServiceConfig,
+      '客服配置'
+    ).map((item) => ({
+      ...item,
+      label: String(item.label ?? ''),
+      name: String(item.name ?? ''),
+      url: String(item.url ?? '')
+    }));
+    const workTime = parseConfigObject<WorkTimeConfigForm>(
+      data.workTimeConfig,
+      '工作时间配置'
+    );
+    Object.assign(workTimeForm, workTime, {
+      operatingHours: String(workTime.operatingHours ?? ''),
+      weekends: String(workTime.weekends ?? ''),
+      description: String(workTime.description ?? '')
+    });
+    storeServiceItems.value = parseConfigArray<StoreServiceItem>(
+      data.storeServiceConfig,
+      '商店服务配置'
+    ).map((item) => ({
+      ...item,
+      name: String(item.name ?? ''),
+      summary: String(item.summary ?? ''),
+      icon:
+        item.icon === DEFAULT_SERVICE_ICON
+          ? ''
+          : typeof item.icon === 'string'
+            ? item.icon
+            : ''
+    }));
+    memberBenefitItems.value = parseConfigArray<MemberBenefitItem>(
+      data.memberBenefitsJson,
+      '会员权益'
+    ).map((item) => ({
+      ...item,
+      title: String(item.title ?? ''),
+      description: String(item.description ?? '')
+    }));
+    if (configParseWarnings.value.length) {
+      EleMessage.warning({
+        message: `部分配置格式异常：${configParseWarnings.value.join('、')}，已按空配置展示，请重新填写后保存`,
+        plain: true
+      });
+    }
+  };
+
+  const serializeConfigItems = (items: Record<string, unknown>[]) =>
+    items.length ? JSON.stringify(items) : '';
+
+  /** 把可视化表单转回后端需要的 JSON 字符串 */
+  const serializeCustomerServices = () =>
+    serializeConfigItems(
+      customerServiceItems.value
+        .map((item) => ({
+          ...item,
+          label: item.label.trim(),
+          name: item.name.trim(),
+          url: item.url.trim()
+        }))
+        .filter((item) => item.label || item.name || item.url)
+    );
+
+  const serializeWorkTime = () => {
+    const value = {
+      ...workTimeForm,
+      operatingHours: workTimeForm.operatingHours.trim(),
+      weekends: workTimeForm.weekends.trim(),
+      description: workTimeForm.description.trim()
+    };
+    if (!value.operatingHours && !value.weekends && !value.description) {
+      return '';
+    }
+    return JSON.stringify(value);
+  };
+
+  const serializeStoreServices = () =>
+    serializeConfigItems(
+      storeServiceItems.value
+        .map((item) => ({
+          ...item,
+          name: item.name.trim(),
+          summary: item.summary.trim()
+        }))
+        .filter((item) => item.name || item.summary)
+    );
+
+  const serializeMemberBenefits = () =>
+    JSON.stringify(
+      memberBenefitItems.value
+        .map((item) => ({
+          ...item,
+          title: item.title.trim(),
+          description: item.description.trim()
+        }))
+        .filter((item) => item.title || item.description)
+    );
+
+  /** 当前表单的完整状态，包含可视化配置序列化后的结果 */
+  const buildFormState = (): StoreSetting => ({
+    ...form,
+    customerServiceConfig: serializeCustomerServices(),
+    workTimeConfig: serializeWorkTime(),
+    storeServiceConfig: serializeStoreServices(),
+    memberBenefitsJson: serializeMemberBenefits()
+  });
+
+  const addCustomerService = () => {
+    customerServiceItems.value.push({ label: '', name: '', url: '' });
+  };
+
+  const removeCustomerService = (index: number) => {
+    customerServiceItems.value.splice(index, 1);
+  };
+
+  /** 判断是否为可展示的图片地址 */
+  const isSafeImageUrl = (value?: string) => {
+    const url = String(value ?? '').trim();
+    return /^https?:\/\//i.test(url) || url.startsWith('/');
+  };
+
+  /** 上传组件只回填图片地址，旧版 SVG 图标保持原样等待替换 */
+  const serviceIconUrl = (item: StoreServiceItem) =>
+    isSafeImageUrl(item.icon) ? String(item.icon).trim() : '';
+
+  const setServiceIconUrl = (item: StoreServiceItem, value?: string) => {
+    item.icon = String(value ?? '').trim();
+  };
+
+  const isLegacyServiceIcon = (icon?: string) => {
+    const value = String(icon ?? '').trim();
+    return !!value && !isSafeImageUrl(value);
+  };
+
+  const addStoreService = () => {
+    storeServiceItems.value.push({
+      name: '',
+      summary: '',
+      icon: ''
+    });
+  };
+
+  const removeStoreService = (index: number) => {
+    storeServiceItems.value.splice(index, 1);
+  };
+
+  const addMemberBenefit = () => {
+    memberBenefitItems.value.push({ title: '', description: '' });
+  };
+
+  const removeMemberBenefit = (index: number) => {
+    memberBenefitItems.value.splice(index, 1);
+  };
+
   /** markdown 编辑器配置 */
   const editorConfig = reactive({
     uploadImages: uploadEditorImages
@@ -1132,7 +1624,9 @@
   const savedSnapshot = ref('');
 
   /** 是否有未保存的修改 */
-  const isDirty = computed(() => JSON.stringify(form) !== savedSnapshot.value);
+  const isDirty = computed(
+    () => JSON.stringify(buildFormState()) !== savedSnapshot.value
+  );
 
   /** 保存状态文案 */
   const saveStatusText = computed(() => {
@@ -1147,7 +1641,8 @@
     getStoreSetting(1)
       .then((res) => {
         assignFields(res);
-        savedSnapshot.value = JSON.stringify(form);
+        hydrateConfigEditors(res);
+        savedSnapshot.value = JSON.stringify(buildFormState());
         loaded.value = true;
       })
       .catch((e) => {
@@ -1160,10 +1655,15 @@
 
   /** 保存更改 */
   const save = () => {
+    const payload = buildFormState();
+    form.customerServiceConfig = payload.customerServiceConfig;
+    form.workTimeConfig = payload.workTimeConfig;
+    form.storeServiceConfig = payload.storeServiceConfig;
+    form.memberBenefitsJson = payload.memberBenefitsJson;
     loading.value = true;
-    updateStoreSetting(form)
+    updateStoreSetting(payload)
       .then(() => {
-        savedSnapshot.value = JSON.stringify(form);
+        savedSnapshot.value = JSON.stringify(buildFormState());
         EleMessage.success({ message: '保存成功', plain: true });
       })
       .catch((e) => {
@@ -1182,7 +1682,16 @@
     '卡密使用说明',
     '文章标题',
     '文章内容',
-    '文章摘要'
+    '文章摘要',
+    'SEO 关键词',
+    '网站描述',
+    '网站介绍',
+    '会员权益说明',
+    '充值注意事项',
+    '返利公告',
+    '订单公告',
+    '帮助说明',
+    '首页公告'
   ];
 
   /** 文档字段 */
@@ -1258,6 +1767,18 @@
 
   /** 当前编辑的文档 */
   const currentDoc = computed(() => docMeta[docDialog.field]);
+
+  /** 支持 AI 润色的文档字段 */
+  const docAiFields: Partial<Record<DocField, string>> = {
+    rechargeNotice: 'recharge_notice',
+    rebateAnnouncement: 'rebate_announcement',
+    orderAnnouncement: 'order_announcement',
+    helpDescription: 'help_description',
+    placard: 'placard'
+  };
+
+  /** 当前文档对应的 AI 润色字段 */
+  const currentDocAiField = computed(() => docAiFields[docDialog.field] ?? '');
 
   /** 文档字符数（0 表示未配置） */
   const docLength = (field: DocField): number => {
@@ -1618,15 +2139,99 @@
     }
   }
 
-  /* JSON 文本域 */
-  .code-textarea {
-    :deep(.el-textarea__inner) {
-      font-family:
-        ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
-        monospace;
-      font-size: 12.5px;
-      line-height: 1.7;
+  /* 可视化配置编辑器 */
+  .config-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .config-item {
+    padding: 12px;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: 8px;
+    background: var(--el-fill-color-blank);
+  }
+
+  .config-item__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .config-item__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--el-text-color-regular);
+  }
+
+  .config-grid {
+    display: grid;
+    gap: 10px 14px;
+
+    &.config-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    &.config-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .config-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+
+    label {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--el-text-color-secondary);
+    }
+  }
+
+  .config-empty {
+    padding: 18px;
+    border: 1px dashed var(--el-border-color);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--el-text-color-secondary);
+  }
+
+  .config-add {
+    width: 100%;
+    margin-top: 10px;
+    border-style: dashed;
+  }
+
+  .service-icon-field {
+    margin-top: 10px;
+  }
+
+  .service-icon-legacy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
+
+  .service-icon-legacy__preview {
+    display: inline-flex;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--el-text-color-regular);
+  }
+
+  :deep(.service-icon-legacy__preview svg) {
+    width: 24px;
+    height: 24px;
   }
 
   /* AI 使用范围 */
@@ -1713,6 +2318,24 @@
     color: var(--el-text-color-secondary);
   }
 
+  .doc-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .doc-dialog__footer-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ai-field__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
   /* 响应式 */
   @media (max-width: 1100px) {
     .store-setting__layout {
@@ -1763,6 +2386,11 @@
     }
 
     .setting-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .config-grid--2,
+    .config-grid--3 {
       grid-template-columns: minmax(0, 1fr);
     }
 
