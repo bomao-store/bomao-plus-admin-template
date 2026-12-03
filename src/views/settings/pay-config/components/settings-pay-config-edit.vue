@@ -2,8 +2,8 @@
 <template>
   <ele-modal
     form
-    :width="760"
-    :title="isUpdate ? '修改驱动' : '新建驱动'"
+    :width="820"
+    :title="isUpdate ? '修改支付渠道' : '新增支付渠道'"
     :loading="loading"
     v-bind="modalProps"
   >
@@ -11,7 +11,7 @@
       ref="formRef"
       :model="form"
       :rules="rules"
-      label-width="90px"
+      label-width="110px"
       @submit.prevent=""
     >
       <el-row :gutter="16">
@@ -24,12 +24,36 @@
               v-model="form.name"
             />
           </el-form-item>
-          <el-form-item label="驱动" prop="driver">
-            <el-input
-              clearable
-              placeholder="请输入驱动标识，如 alipay"
-              v-model.trim="form.driver"
-            />
+          <el-form-item label="渠道驱动" prop="driver">
+            <el-select
+              class="ele-fluid"
+              filterable
+              allow-create
+              default-first-option
+              placeholder="请选择或输入渠道驱动"
+              v-model="form.driver"
+              @change="handleDriverChange"
+            >
+              <el-option-group
+                v-for="group in driverGroups"
+                :key="group.label"
+                :label="group.label"
+              >
+                <el-option
+                  v-for="item in group.options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                >
+                  <span>{{ item.label }}</span>
+                  <span class="driver-option__code">{{ item.value }}</span>
+                </el-option>
+              </el-option-group>
+            </el-select>
+            <div class="pay-config-hint">
+              选择常用渠道会自动显示需要填写的参数。同类型渠道可添加多个，但驱动标识必须唯一，例如
+              alipay、alipay_2 或 epay、epay_2
+            </div>
           </el-form-item>
           <el-form-item label="支付说明" prop="comment">
             <el-input
@@ -99,41 +123,132 @@
               v-model="form.minLimit"
             />
           </el-form-item>
-          <el-form-item
-            v-for="(item, index) in templateFormState"
-            :key="index"
-            :label="item.title || `配置项${index + 1}`"
-          >
-            <div class="pay-config-item">
-              <div class="pay-config-item__head">
-                <el-input v-model="item.title" placeholder="配置名称" />
-                <el-input v-model="item.driverType" placeholder="配置标识" />
-                <el-button type="danger" link @click="removeConfigItem(index)">
-                  删除
-                </el-button>
-              </div>
+
+          <!-- 渠道参数：选择常用驱动后按驱动显示 -->
+          <template v-if="isRawConfig">
+            <el-form-item label="配置JSON">
               <el-input
                 type="textarea"
-                :rows="2"
-                clearable
-                :placeholder="`请输入${item.title || '配置值'}`"
-                v-model="item.value"
+                :rows="10"
+                placeholder="请输入配置JSON"
+                v-model="rawConfig"
               />
-            </div>
-          </el-form-item>
-          <el-form-item v-if="isRawConfig" label="配置JSON">
-            <el-input
-              type="textarea"
-              :rows="6"
-              placeholder="请输入配置JSON"
-              v-model="rawConfig"
-            />
-          </el-form-item>
-          <el-form-item v-else label-width="0px">
-            <el-button type="primary" link @click="addConfigItem()">
-              添加配置项
-            </el-button>
-          </el-form-item>
+            </el-form-item>
+          </template>
+          <template v-else-if="currentDriver && currentDriver.fields.length">
+            <el-form-item
+              v-for="field in currentDriver.fields"
+              :key="field.key"
+              :label="field.label"
+              :required="field.required"
+            >
+              <el-input
+                v-if="field.type !== 'textarea'"
+                v-model="configValues[field.key]"
+                :type="field.type === 'password' ? 'password' : 'text'"
+                :show-password="field.type === 'password'"
+                :placeholder="field.placeholder"
+                clearable
+              />
+              <el-input
+                v-else
+                v-model="configValues[field.key]"
+                type="textarea"
+                :rows="field.rows ?? 3"
+                :placeholder="field.placeholder"
+              />
+              <div v-if="field.summary" class="pay-config-hint">
+                {{ field.summary }}
+              </div>
+            </el-form-item>
+
+            <el-form-item
+              v-for="(item, index) in extraConfigItems"
+              :key="`extra-${index}`"
+              :label="item.title || `其他配置${index + 1}`"
+            >
+              <div class="pay-config-item">
+                <div class="pay-config-item__head">
+                  <el-input v-model="item.title" placeholder="配置名称" />
+                  <el-input v-model="item.driverType" placeholder="配置标识" />
+                  <el-button
+                    type="danger"
+                    link
+                    @click="removeExtraConfigItem(index)"
+                  >
+                    删除
+                  </el-button>
+                </div>
+                <el-input
+                  type="textarea"
+                  :rows="2"
+                  clearable
+                  placeholder="请输入配置值"
+                  v-model="item.value"
+                />
+              </div>
+            </el-form-item>
+            <el-form-item label-width="0px">
+              <el-button type="primary" link @click="addExtraConfigItem()">
+                添加其他配置项
+              </el-button>
+            </el-form-item>
+          </template>
+          <template v-else-if="form.driver === 'balance'">
+            <el-form-item label="渠道参数">
+              <el-alert
+                type="info"
+                :closable="false"
+                title="余额支付无需额外配置"
+                description="用户直接使用钱包余额完成支付。"
+              />
+            </el-form-item>
+          </template>
+          <template v-else>
+            <el-form-item
+              v-if="form.driver"
+              label="渠道参数"
+              label-width="0px"
+            >
+              <el-alert
+                type="info"
+                :closable="false"
+                title="未识别的渠道驱动"
+                description="可手动添加配置项，或按后端约定填写配置 JSON。"
+              />
+            </el-form-item>
+            <el-form-item
+              v-for="(item, index) in genericConfigItems"
+              :key="`generic-${index}`"
+              :label="item.title || `配置项${index + 1}`"
+            >
+              <div class="pay-config-item">
+                <div class="pay-config-item__head">
+                  <el-input v-model="item.title" placeholder="配置名称" />
+                  <el-input v-model="item.driverType" placeholder="配置标识" />
+                  <el-button
+                    type="danger"
+                    link
+                    @click="removeGenericConfigItem(index)"
+                  >
+                    删除
+                  </el-button>
+                </div>
+                <el-input
+                  type="textarea"
+                  :rows="2"
+                  clearable
+                  placeholder="请输入配置值"
+                  v-model="item.value"
+                />
+              </div>
+            </el-form-item>
+            <el-form-item label-width="0px">
+              <el-button type="primary" link @click="addGenericConfigItem()">
+                添加配置项
+              </el-button>
+            </el-form-item>
+          </template>
         </el-col>
       </el-row>
     </el-form>
@@ -149,12 +264,18 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive } from 'vue';
+  import { computed, reactive, ref } from 'vue';
   import type { FormInstance, FormRules } from 'element-plus';
   import { EleMessage, useModal } from 'ele-admin-plus';
   import { useFormData } from '@/utils/use-form-data';
   import { addPayConfig, updatePayConfig } from '@/api/settings/pay-config';
   import type { PayConfig } from '@/api/settings/pay-config/model';
+  import {
+    PAY_DRIVER_OPTIONS,
+    findPayDriver,
+    findExactPayDriver,
+    type PayDriverOption
+  } from '../payment-drivers';
 
   defineOptions({ name: 'SettingsPayConfigEdit' });
 
@@ -205,14 +326,40 @@
     sortNumber: void 0
   });
 
-  /** 配置项表单 */
-  const templateFormState = ref<PaymentConfig[]>([]);
+  /** 渠道分组选项 */
+  const driverGroups = computed(() => {
+    const groups: { label: string; options: PayDriverOption[] }[] = [];
+    for (const option of PAY_DRIVER_OPTIONS) {
+      let group = groups.find((item) => item.label === option.group);
+      if (!group) {
+        group = { label: option.group, options: [] };
+        groups.push(group);
+      }
+      group.options.push(option);
+    }
+    return groups;
+  });
+
+  /** 当前选择/输入的渠道定义 */
+  const currentDriver = computed(() => findPayDriver(form.driver));
+
+  /** 已知驱动的配置值 */
+  const configValues = reactive<Record<string, string>>({});
+
+  /** 已知驱动下保留的额外配置项 */
+  const extraConfigItems = ref<PaymentConfig[]>([]);
+
+  /** 未识别驱动使用的手动配置项 */
+  const genericConfigItems = ref<PaymentConfig[]>([]);
 
   /** 原始配置JSON（配置不是数组时使用） */
   const rawConfig = ref('');
 
   /** 是否使用原始JSON编辑 */
   const isRawConfig = ref(false);
+
+  /** 上一次选中的驱动，用于判断是否自动替换默认名称 */
+  const lastDriver = ref('');
 
   /** 表单验证规则 */
   const rules = reactive<FormRules>({
@@ -227,9 +374,9 @@
     driver: [
       {
         required: true,
-        message: '请输入驱动',
+        message: '请选择或输入驱动',
         type: 'string',
-        trigger: 'blur'
+        trigger: 'change'
       }
     ],
     comment: [
@@ -250,21 +397,82 @@
     ]
   });
 
+  /** 配置值转字符串 */
+  const configValueText = (value: unknown) => {
+    if (value === null || value === undefined) {
+      return '';
+    }
+    if (typeof value === 'object') {
+      return JSON.stringify(value);
+    }
+    return String(value);
+  };
+
+  /** 规范化配置项 */
+  const normalizeConfigItem = (item: PaymentConfig): PaymentConfig => ({
+    ...item,
+    title: String(item?.title ?? ''),
+    driverType: String(item?.driverType ?? ''),
+    value: configValueText(item?.value),
+    summary: String(item?.summary ?? '')
+  });
+
+  /** 清空已知驱动配置值 */
+  const clearConfigValues = () => {
+    for (const key of Object.keys(configValues)) {
+      delete configValues[key];
+    }
+  };
+
+  /** 确保当前驱动的每个配置项都有可绑定的值 */
+  const ensureDriverFields = () => {
+    for (const field of currentDriver.value?.fields ?? []) {
+      if (configValues[field.key] === undefined) {
+        configValues[field.key] = '';
+      }
+    }
+  };
+
+  /** 把配置数组应用到当前驱动表单 */
+  const applyConfigItems = (items: PaymentConfig[]) => {
+    const driver = currentDriver.value;
+    if (!driver) {
+      genericConfigItems.value = items;
+      return;
+    }
+    const allowedKeys = new Set(driver.fields.map((field) => field.key));
+    for (const field of driver.fields) {
+      const found = items.find(
+        (item) => String(item.driverType ?? '').trim() === field.key
+      );
+      configValues[field.key] = configValueText(found?.value);
+    }
+    extraConfigItems.value = items.filter(
+      (item) => !allowedKeys.has(String(item.driverType ?? '').trim())
+    );
+  };
+
   /** 解析配置JSON */
   const parseConfig = (config?: string) => {
-    if (!config) {
+    clearConfigValues();
+    extraConfigItems.value = [];
+    genericConfigItems.value = [];
+    rawConfig.value = '';
+    isRawConfig.value = false;
+
+    if (!config?.trim()) {
+      ensureDriverFields();
       return;
     }
     try {
       const data = JSON.parse(config);
+      if (data === null) {
+        ensureDriverFields();
+        return;
+      }
       if (Array.isArray(data)) {
-        templateFormState.value = data.map((item) => ({
-          ...item,
-          title: item?.title ?? '',
-          driverType: item?.driverType ?? '',
-          value: item?.value ?? '',
-          summary: item?.summary ?? ''
-        }));
+        applyConfigItems(data.map(normalizeConfigItem));
+        ensureDriverFields();
         return;
       }
     } catch {
@@ -274,9 +482,93 @@
     isRawConfig.value = true;
   };
 
-  /** 添加配置项 */
-  const addConfigItem = () => {
-    templateFormState.value.push({
+  /** 驱动对应的默认名称 */
+  const defaultNameOf = (value: string) => {
+    const exact = findExactPayDriver(value);
+    const template = findPayDriver(value);
+    if (!template) {
+      return '';
+    }
+    return exact ? exact.defaultName : `${template.defaultName}(${value})`;
+  };
+
+  /** 驱动对应的默认说明 */
+  const defaultCommentOf = (value: string) => {
+    const exact = findExactPayDriver(value);
+    return exact?.defaultComment ?? findPayDriver(value)?.defaultComment ?? '';
+  };
+
+  /** 切换渠道驱动 */
+  const handleDriverChange = (value: string) => {
+    const previous = findPayDriver(lastDriver.value);
+    const next = findPayDriver(value);
+
+    if (next) {
+      if (
+        !form.name?.trim() ||
+        form.name === defaultNameOf(lastDriver.value)
+      ) {
+        form.name = defaultNameOf(value);
+      }
+      if (
+        !form.comment?.trim() ||
+        form.comment === defaultCommentOf(lastDriver.value)
+      ) {
+        form.comment = defaultCommentOf(value);
+      }
+      // 余额渠道不能用于钱包充值，避免出现"用余额充值余额"
+      if (next.value === 'balance') {
+        form.isBalance = 0;
+      }
+      // 切换渠道时只保留通用的回调地址，避免把上一渠道的密钥带入新渠道
+      const common: Record<string, string> = {
+        notify_url: configValues.notify_url ?? '',
+        return_url: configValues.return_url ?? ''
+      };
+      clearConfigValues();
+      for (const field of next.fields) {
+        configValues[field.key] = common[field.key] ?? '';
+      }
+      extraConfigItems.value = [];
+      genericConfigItems.value = [];
+      rawConfig.value = '';
+      isRawConfig.value = false;
+    } else if (previous) {
+      // 从已知渠道切换为自定义驱动：把当前参数转成手动配置项
+      const items: PaymentConfig[] = [];
+      for (const field of previous.fields) {
+        const text = String(configValues[field.key] ?? '').trim();
+        if (text) {
+          items.push({
+            title: field.label,
+            driverType: field.key,
+            value: text,
+            summary: field.summary ?? ''
+          });
+        }
+      }
+      items.push(...extraConfigItems.value);
+      genericConfigItems.value = items;
+      clearConfigValues();
+      extraConfigItems.value = [];
+      rawConfig.value = '';
+      isRawConfig.value = false;
+      if (!form.name?.trim()) {
+        form.name = value;
+      }
+      if (!form.comment?.trim()) {
+        form.comment = '自定义支付渠道';
+      }
+    } else if (!form.name?.trim()) {
+      form.name = value;
+    }
+
+    lastDriver.value = value;
+  };
+
+  /** 添加额外配置项 */
+  const addExtraConfigItem = () => {
+    extraConfigItems.value.push({
       title: '',
       driverType: '',
       value: '',
@@ -284,9 +576,50 @@
     });
   };
 
-  /** 删除配置项 */
-  const removeConfigItem = (index: number) => {
-    templateFormState.value.splice(index, 1);
+  /** 删除额外配置项 */
+  const removeExtraConfigItem = (index: number) => {
+    extraConfigItems.value.splice(index, 1);
+  };
+
+  /** 添加手动配置项 */
+  const addGenericConfigItem = () => {
+    genericConfigItems.value.push({
+      title: '',
+      driverType: '',
+      value: '',
+      summary: ''
+    });
+  };
+
+  /** 删除手动配置项 */
+  const removeGenericConfigItem = (index: number) => {
+    genericConfigItems.value.splice(index, 1);
+  };
+
+  /** 生成保存用的配置JSON */
+  const buildConfig = () => {
+    if (isRawConfig.value) {
+      return rawConfig.value;
+    }
+    const driver = currentDriver.value;
+    if (!driver) {
+      return JSON.stringify(genericConfigItems.value);
+    }
+    const items: PaymentConfig[] = [];
+    for (const field of driver.fields) {
+      const value = String(configValues[field.key] ?? '').trim();
+      if (!value) {
+        continue;
+      }
+      items.push({
+        title: field.label,
+        driverType: field.key,
+        value,
+        summary: field.summary ?? ''
+      });
+    }
+    items.push(...extraConfigItems.value);
+    return JSON.stringify(items);
   };
 
   /** 关闭弹窗 */
@@ -300,10 +633,22 @@
       if (!valid) {
         return;
       }
+      const driver = currentDriver.value;
+      if (!isRawConfig.value && driver) {
+        const missing = driver.fields.filter(
+          (field) =>
+            field.required && !String(configValues[field.key] ?? '').trim()
+        );
+        if (missing.length) {
+          EleMessage.warning({
+            message: `请填写：${missing.map((field) => field.label).join('、')}`,
+            plain: true
+          });
+          return;
+        }
+      }
       loading.value = true;
-      form.config = isRawConfig.value
-        ? rawConfig.value
-        : JSON.stringify(templateFormState.value);
+      form.config = buildConfig();
       const saveOrUpdate = isUpdate.value ? updatePayConfig : addPayConfig;
       saveOrUpdate(form)
         .then((msg) => {
@@ -322,12 +667,27 @@
   /** 修改赋值 */
   if (props.data) {
     assignFields(props.data);
+    lastDriver.value = String(props.data.driver ?? '');
     parseConfig(props.data.config);
     isUpdate.value = true;
   }
 </script>
 
 <style lang="scss" scoped>
+  .driver-option__code {
+    float: right;
+    margin-left: 16px;
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
+
+  .pay-config-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--el-text-color-secondary);
+  }
+
   .pay-config-item {
     width: 100%;
 
