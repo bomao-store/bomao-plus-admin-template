@@ -12,9 +12,9 @@
     <i18n-icon :icon-style="{ transform: 'scale(1.15)' }" />
   </layout-tool>
   <!-- 消息通知 -->
-  <layout-tool :class="{ 'hidden-sm-and-down': tabBar && tabInHeader }">
-    <header-notice />
-  </layout-tool>
+<!--  <layout-tool :class="{ 'hidden-sm-and-down': tabBar && tabInHeader }">-->
+<!--    <header-notice />-->
+<!--  </layout-tool>-->
   <!-- 用户信息 -->
   <layout-tool>
     <header-user />
