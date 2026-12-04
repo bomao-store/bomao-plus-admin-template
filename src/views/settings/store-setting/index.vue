@@ -331,6 +331,73 @@
 
             <section class="setting-group">
               <div class="setting-group__head">
+                <el-icon><HomeFilled /></el-icon>
+                <span>首页展示</span>
+              </div>
+              <div class="setting-card">
+                <div class="setting-row">
+                  <div class="setting-row__meta">
+                    <div class="setting-row__title">客户评价</div>
+                    <div class="setting-row__desc">
+                      控制商城首页是否展示「客户的评价」区域
+                    </div>
+                  </div>
+                  <div class="setting-row__control is-auto">
+                    <el-switch
+                      v-model="form.showHomeReviews"
+                      :active-value="1"
+                      :inactive-value="0"
+                      size="large"
+                    />
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__meta">
+                    <div class="setting-row__title">首页轮播图</div>
+                    <div class="setting-row__desc">
+                      图片轮播：展示后台配置的轮播图；文本公告：使用「首页公告」的
+                      Markdown 内容替换轮播图
+                    </div>
+                  </div>
+                  <div class="setting-row__control is-auto">
+                    <el-radio-group
+                      v-model="form.homeCarouselMode"
+                      size="large"
+                    >
+                      <el-radio :value="0">图片轮播</el-radio>
+                      <el-radio :value="1">文本公告</el-radio>
+                    </el-radio-group>
+                  </div>
+                </div>
+                <div
+                  v-if="form.homeCarouselMode === 1"
+                  class="setting-row"
+                >
+                  <div class="setting-row__meta">
+                    <div class="setting-row__title">首页公告内容</div>
+                    <div class="setting-row__desc">
+                      当前为文本公告模式，点击右侧按钮编辑首页公告的 Markdown
+                      内容
+                    </div>
+                  </div>
+                  <div class="setting-row__control is-auto">
+                    <el-button
+                      size="large"
+                      round
+                      plain
+                      type="primary"
+                      @click="openDoc('placard')"
+                    >
+                      <template #icon><EditPen /></template>
+                      编辑首页公告
+                    </el-button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="setting-group">
+              <div class="setting-group__head">
                 <el-icon><Coin /></el-icon>
                 <span>返利与提现</span>
               </div>
@@ -1320,6 +1387,7 @@
     DocumentChecked,
     EditPen,
     Files,
+    HomeFilled,
     Key,
     MagicStick,
     Message,
@@ -1459,6 +1527,8 @@
     enableMember: 1,
     enableInviteRebate: 1,
     enableCardExchange: 1,
+    showHomeReviews: 1,
+    homeCarouselMode: 0,
     stockLockMinutes: 15
   });
 
