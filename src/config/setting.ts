@@ -2,7 +2,7 @@
 export const LOGIN_PATH = '/login';
 
 /** 不需要登录的路由地址 */
-export const WHITE_LIST: string[] = [LOGIN_PATH, '/forget', '/docs/*'];
+export const WHITE_LIST: string[] = [LOGIN_PATH, '/forget'];
 
 /** 首页路径, 为空则取第一个菜单的地址 */
 export const HOME_PATH: string | undefined = void 0;
